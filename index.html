@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Materiais do Clube</title>
+<meta name="claude:search" content="Página única do Clube Emaús, de Desbravadores, chamada Materiais do Clube, com foto do clube no topo e cinco blocos quadrados em estilo bento: Agenda, Fotos, Drive, SGC e Portal. Fundo azul escuro liso com ruído, com detalhes em laranja queimado e bege.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10244a;--cream:#f6ecdc;--ac:#c2571a;--ac2:#f2a06a;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{background:#10244a}
+body{color:var(--cream);font-family:Inter,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-2;background:#10244a}
+.noise{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.6;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.wrap{max-width:960px;margin:0 auto;padding:18px 16px 0}
+.top{position:relative}
+.hero{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:120px 120px 32px 32px;overflow:hidden;background:rgba(255,255,255,.08);border:3px dashed var(--ac2);cursor:pointer;backdrop-filter:blur(6px)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.hero.has img{display:block}.hero.has .ph{display:none}.hero.has{border:3px solid var(--cream)}
+.ph{text-align:center;padding:16px;margin-top:30px}
+.ph svg{width:46px;height:46px;stroke:var(--ac2)}
+.ph b{display:block;margin-top:8px;font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:1.15rem}.ph span{font-size:.82rem;opacity:.75}
+.hero input{display:none}
+.stick{position:absolute;right:10px;top:-8px;z-index:2;width:104px;height:104px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;text-align:center;font:800 .85rem/1.1 'Bricolage Grotesque',Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;transform:rotate(12deg);border:3px solid var(--cream)}
+h1{font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:800;font-size:clamp(3rem,15vw,7rem);line-height:.9;letter-spacing:-.04em;margin:22px 0 8px}
+h1 span{display:block;color:var(--ac2)}
+.sub{opacity:.8;font-weight:500;max-width:34ch}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}
+.card{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1/1;min-width:0;padding:14px;border-radius:28px;color:var(--cream);text-decoration:none;transition:transform .2s,box-shadow .2s;overflow:hidden;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.22);backdrop-filter:blur(8px)}
+.card:hover,.card:focus-visible{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 18px 30px -14px rgba(0,0,0,.6);outline:none}
+.n{font:800 .75rem 'Bricolage Grotesque',sans-serif;letter-spacing:.12em;opacity:.6}
+.ic{display:block;width:42px;height:42px;margin-top:8px}
+.card h2{font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:800;font-size:1.4rem;letter-spacing:-.02em;line-height:1}
+.card p{font-size:.76rem;opacity:.8;margin-top:4px;line-height:1.25}
+.go{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--cream);color:var(--ink);transition:transform .25s}
+.go svg{width:16px;height:16px}.card:hover .go{transform:rotate(45deg)}
+.c1{grid-column:1/-1;aspect-ratio:2/1;background:var(--ac);border-color:transparent;padding:18px}
+.c1 .go{background:#fff;color:var(--ac);width:40px;height:40px}.c1 h2{font-size:2.3rem}.c1 .ic{width:52px;height:52px}
+.c2,.c5{background:var(--cream);color:var(--ink);border-color:transparent}.c2 .go,.c5 .go{background:var(--ac);color:#fff}.c2 .ic,.c5 .ic{color:var(--ac)}
+.c3,.c4{background:#0a1530;border-color:rgba(255,255,255,.14)}.c3 .go,.c4 .go{background:var(--ac2);color:var(--ink)}.c3 .ic,.c4 .ic{color:var(--ac2)}
+
+.ribbon{margin:34px -16px 0;background:var(--ac);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;transform:rotate(-1.5deg)}
+.ribbon div{display:inline-block;animation:m 30s linear infinite;font:800 1.1rem 'Bricolage Grotesque',sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.ribbon b{color:var(--cream);margin:0 14px}
+@keyframes m{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ribbon div{animation:none}}
+.ft{display:flex;flex-direction:column;align-items:center;gap:4px;padding:34px 16px 44px;text-align:center;font-family:'Bricolage Grotesque',Inter,sans-serif}.ft::before{content:"";width:48px;height:4px;border-radius:4px;background:var(--cream);margin-bottom:12px}.ft b{font-weight:800;font-size:1.1rem;letter-spacing:.04em}.ft span{color:#fff0e0;font-weight:500;font-size:.92rem}
+.glow{position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;animation:fl 16s ease-in-out infinite alternate}
+.g1{width:300px;height:300px;background:#c2571a;top:-60px;left:-90px}
+.g2{width:260px;height:260px;background:#2a6fd1;bottom:8%;right:-90px;animation-delay:-6s}
+@keyframes fl{to{transform:translate(40px,60px) scale(1.15)}}
+.compass{position:fixed;z-index:-1;left:-90px;bottom:-70px;width:340px;height:340px;opacity:.14;color:var(--cream);pointer-events:none;animation:sp 70s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.pill{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);font-size:.82rem;font-weight:600}
+.pill i{width:9px;height:9px;border-radius:50%;background:#5ee08a;animation:pu 2s infinite}
+@keyframes pu{0%{box-shadow:0 0 0 0 rgba(94,224,138,.7)}70%,100%{box-shadow:0 0 0 10px rgba(94,224,138,0)}}
+.card{animation:up .65s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes up{from{opacity:0;transform:translateY(26px) scale(.95)}}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(190px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.28),transparent 70%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card:hover::before{opacity:1}
+.stick{animation:wob 5s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(4deg) scale(1.06)}}
+.ribbon{position:relative;z-index:1}
+.ribbon.rev{background:var(--cream);color:var(--ink);transform:rotate(1.5deg);margin-top:-40px;z-index:0}
+.ribbon.rev div{animation-direction:reverse}.ribbon.rev b{color:var(--ac)}
+@media (prefers-reduced-motion:reduce){.glow,.compass,.card,.stick,.pill i{animation:none}}
+@media(min-width:760px){
+ .hero{aspect-ratio:21/9;border-radius:200px 200px 40px 40px}
+ .grid{grid-template-columns:repeat(4,1fr);gap:14px}
+ .c1{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+ .stick{width:130px;height:130px;font-size:1rem;right:30px}
+ .card{padding:18px}.card h2{font-size:1.6rem}.card p{font-size:.85rem}.ic{width:48px;height:48px}.go{width:38px;height:38px}
+ .c1 h2{font-size:3rem}.c1 .ic{width:68px;height:68px}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="glow g1"></div><div class="glow g2"></div><svg class="compass" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width=".8"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="38" stroke-dasharray="1 3"/><path d="M50 4 58 42 96 50 58 58 50 96 42 58 4 50 42 42Z"/><path d="M50 14 54 46 86 50 54 54 50 86 46 54 14 50 46 46Z" opacity=".5"/></svg><div class="noise"></div>
+<div class="wrap">
+  <div class="top">
+    <div class="stick">Clube<br>Emaús<br>★</div>
+    <label class="hero" id="hero" title="Toque para inserir a foto do clube">
+      <img id="heroImg" alt="Foto do clube">
+      <div class="ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        <b>Toque para inserir a foto do clube</b><span>ou defina HERO_SRC no código</span>
+      </div>
+      <input type="file" accept="image/*" id="file">
+    </label>
+  </div>
+  <h1>Materiais<span>do Clube</span></h1>
+  <p class="sub">Tudo o que a gente precisa, num só lugar. Escolha por onde começar.</p>
+  <span class="pill"><i></i>Clube ativo • 2027</span>
+  <nav class="grid" id="grid"></nav>
+</div>
+<div class="ribbon"><div id="rb"></div></div>
+<div class="ribbon rev"><div id="rb2"></div></div>
+<footer class="ft"><b>ANSR • 3° Região</b><span>Clube Emaús 2027</span></footer>
+<script>
+// ===== CONFIGURAÇÃO: troque os links aqui =====
+var HERO_SRC = "";
+var S = [
+ {t:"Agenda",d:"Eventos, reuniões e acampamentos",u:"https://example.com/agenda",i:'<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/>'},
+ {t:"Fotos",d:"Nossos melhores momentos",u:"https://example.com/fotos",i:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>'},
+ {t:"Drive",d:"Documentos e arquivos",u:"https://example.com/drive",i:'<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>'},
+ {t:"SGC",d:"Gestão do clube",u:"https://example.com/sgc",i:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>'},
+ {t:"Portal",d:"Portal oficial",u:"https://example.com/portal",i:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>'}
+];
+var g=document.getElementById("grid");
+S.forEach(function(s,k){
+ var a=document.createElement("a");a.className="card c"+(k+1);a.href=s.u;a.target="_blank";a.rel="noopener";
+ a.innerHTML='<div><span class="n">0'+(k+1)+'</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+s.i+'</svg></div><div><h2>'+s.t+'</h2><p>'+s.d+'</p></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>';
+ a.style.animationDelay=(k*90)+"ms";a.addEventListener("pointermove",function(e){var r=a.getBoundingClientRect();a.style.setProperty("--mx",(e.clientX-r.left)+"px");a.style.setProperty("--my",(e.clientY-r.top)+"px")});
+ g.appendChild(a);
+});
+var u="";for(var k=0;k<12;k++)u+="Salvar do pecado e guiar no serviço<b>★</b>";
+document.getElementById("rb").innerHTML=u;
+var u2="";for(var k=0;k<14;k++)u2+="Clube Emaús<b>★</b>ANSR<b>★</b>3° Região<b>★</b>2027<b>★</b>";document.getElementById("rb2").innerHTML=u2;
+var hero=document.getElementById("hero"),img=document.getElementById("heroImg");
+function setImg(x){img.src=x;hero.classList.add("has")}
+if(HERO_SRC)setImg(HERO_SRC);
+document.getElementById("file").addEventListener("change",function(e){
+ var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){setImg(r.result)};r.readAsDataURL(f);
+});
+</script>
+</body>
+</html>
